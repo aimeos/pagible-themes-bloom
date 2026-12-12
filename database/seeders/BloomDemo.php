@@ -115,9 +115,9 @@ class BloomDemo extends AbstractDemo
             'en' => 'Hands repotting a young plant in fresh soil',
             'de' => 'Hände topfen eine junge Pflanze in frische Erde um',
         ]],
-        'storefront' => ['photo-1761476328753-a7619fbf512b', 'Flower shop storefront', [
-            'en' => 'Old town flower shop with wicker baskets, zinc buckets and a cargo bike full of flowers in front of the door',
-            'de' => 'Altstadt-Blumenladen mit Weidenkörben, Zinkeimern und einem Lastenrad voller Blumen vor der Tür',
+        'storefront' => ['photo-1763026402142-698d26ffe06d', 'Flower shop storefront', [
+            'en' => 'Flower shop with buckets of fresh flowers, potted plants and wrapped bouquets on wooden crates along a cobbled street',
+            'de' => 'Blumenladen mit Eimern voller frischer Blumen, Topfpflanzen und gebundenen Sträußen auf Holzkisten an einer gepflasterten Straße',
         ]],
         'succulent' => ['photo-1485955900006-10f4d324d411', 'Succulents', [
             'en' => 'Succulents and cacti in small terracotta pots',
