@@ -1,5 +1,5 @@
 /**
- * Bloom Theme - Split hero with a large arched photo bleeding to the edge
+ * Bloom Theme - Full height split hero with an arched photo and an optional collage
  * @license MIT, https://opensource.org/license/MIT
  */
 
@@ -20,11 +20,15 @@
 }
 
 .hero > .container:has(.second) {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(2.5rem, 5vw, 5rem);
-    min-height: min(48rem, calc(100vh - 5rem));
-    padding-block: clamp(3rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    min-height: min(54rem, calc(100svh - 7rem));
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) 0;
     text-align: start;
+}
+
+.hero > .container:has(.second) .first {
+    padding-block: 2rem clamp(3rem, 6vw, 5rem);
 }
 
 .hero .first {
@@ -94,46 +98,79 @@
     justify-content: center;
 }
 
-/* Arched photo, extended to the right edge of the viewport */
+/* Full height arch standing on the bottom edge of the hero, optional collage of up to three images */
 
 .hero .second {
     position: relative;
     align-self: stretch;
+    justify-self: center;
+    width: min(100%, 38rem);
     min-height: 32rem;
-    margin-inline-end: calc(-1rem - max(0px, (100vw - 1320px) / 2));
-    overflow: hidden;
-    border-radius: 999px 0 0 0 / 50% 0 0 0;
-    background: var(--pico-muted-background-color);
 }
 
-[dir=rtl] .hero .second {
-    border-radius: 0 999px 0 0 / 0 50% 0 0;
+.hero .second::before {
+    content: "";
+    position: absolute;
+    inset: -1.25rem -1.25rem 0 1.25rem;
+    border-radius: 100vmax 100vmax 0 0;
+    background: var(--pico-secondary);
 }
 
-.hero .second picture,
-.hero .second img,
-.hero .second video,
-.hero .hero-slide,
-.hero .slider-container {
+[dir=rtl] .hero .second::before {
+    inset: -1.25rem 1.25rem 0 -1.25rem;
+}
+
+.hero .second > * {
     display: block;
-    width: 100%;
-    height: 100%;
+    border-radius: 0;
+    background: var(--pico-muted-background-color);
+    overflow: hidden;
 }
 
-.hero .second > picture,
-.hero .second > video {
+.hero .second > :first-child {
     position: absolute;
     inset: 0;
+    border-radius: 100vmax 100vmax 0 0;
 }
 
 .hero .second img,
 .hero .second video {
+    display: block;
+    width: 100%;
+    height: 100%;
     border-radius: 0;
     object-fit: cover;
 }
 
-.hero .slider-container img {
-    aspect-ratio: auto;
+.hero .collage {
+    margin-inline-start: clamp(2rem, 6vw, 5rem);
+}
+
+.hero .collage > :nth-child(2),
+.hero .collage > :nth-child(3) {
+    position: absolute;
+    z-index: 1;
+    box-shadow: 0 0 0 0.5rem var(--pico-background-color), 0 1.5rem 3rem #1F3B2D33;
+}
+
+.hero .collage > :nth-child(2) {
+    inset-block-end: 12%;
+    inset-inline-start: clamp(-5rem, -6vw, -2rem);
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.hero .collage > :nth-child(3) {
+    inset-block-start: 4%;
+    inset-inline-end: -1.5rem;
+    width: 28%;
+    aspect-ratio: 1;
+    border-radius: 50% 0;
+}
+
+[dir=rtl] .hero .collage > :nth-child(3) {
+    border-radius: 0 50%;
 }
 
 .hero > .container > picture.background {
@@ -161,6 +198,7 @@
 
     .hero > .container:has(.second) .first {
         margin-inline: auto;
+        padding-block: 0;
     }
 
     .hero > .container:has(.second) .cms-text {
@@ -173,12 +211,37 @@
 
     .hero .second {
         order: -1;
-        min-height: 24rem;
-        margin-inline: 0;
-        border-radius: 999px 999px var(--pico-border-radius) var(--pico-border-radius) / 12rem 12rem var(--pico-border-radius) var(--pico-border-radius);
+        width: min(100%, 24rem);
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+        margin-bottom: 0.5rem;
     }
 
-    [dir=rtl] .hero .second {
-        border-radius: 999px 999px var(--pico-border-radius) var(--pico-border-radius) / 12rem 12rem var(--pico-border-radius) var(--pico-border-radius);
+    .hero .second::before,
+    .hero .second > :first-child {
+        border-radius: 50% 50% var(--pico-border-radius) var(--pico-border-radius) / 40% 40% var(--pico-border-radius) var(--pico-border-radius);
+    }
+
+    .hero .second::before {
+        inset: -0.75rem -0.75rem 0.75rem 0.75rem;
+    }
+
+    [dir=rtl] .hero .second::before {
+        inset: -0.75rem 0.75rem 0.75rem -0.75rem;
+    }
+
+    .hero .collage {
+        margin-inline-start: 0;
+    }
+
+    .hero .collage > :nth-child(2) {
+        inset-block-end: -1rem;
+        inset-inline-start: -0.75rem;
+        width: 38%;
+    }
+
+    .hero .collage > :nth-child(3) {
+        inset-inline-end: -0.75rem;
+        width: 26%;
     }
 }

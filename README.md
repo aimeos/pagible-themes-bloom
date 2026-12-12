@@ -19,8 +19,8 @@ Select *Bloom* as **Theme** in the page properties of the root page; new subpage
 - **Palette**: Cream (`#FBF7F2`), blush (`#F2C9C4`), rose (`#A63D52`), forest green (`#1F3B2D`) and warm brown text (`#3D3431`); dark mode turns into a night garden with deep green and soft pink
 - **Typography**: Old style serif headlines with italic rose accents and a clean humanist sans for the text
 - **Header**: Announcement bar in forest green, sticky header with phone link, rounded menu pills and a rose "Order flowers" button
-- **Elements**: Split hero with an image bleeding to the right edge and an organic curve, product offers with 4:5 photos, round rotated sale stamps and struck regular prices, arched image-text photos with a blush petal, blush call to action, forest pricing highlight and a forest footer with address and opening hours
-- **Mobile**: Arched hero image, full screen menu and a sticky call and order bar at the bottom of the screen
+- **Elements**: Full height split hero with an arched photo on a blush offset arch, shown as a collage with round and petal shaped insets when two or three images are added, product offers with 4:5 photos, round rotated sale stamps and struck regular prices, arched image-text photos with a blush petal, blush call to action, forest pricing highlight and a forest footer with address and opening hours
+- **Mobile**: Arched hero image above the text, full screen menu and a sticky call and order bar at the bottom of the screen
 - **Motion**: Gentle image zooms only with `prefers-reduced-motion: no-preference`
 - **CSS framework**: Pico CSS with `--pico-*` custom property overrides
 
@@ -103,7 +103,7 @@ Without `--tenant`, the demo is created for the `bloom` tenant; use `--tenant=` 
 │   ├── i18n/            Admin translations of the config and element fields
 │   └── *.css            Content element and layout styles
 └── views/
-    ├── hero.blade.php   Split hero with bleeding image
+    ├── hero.blade.php   Full height split hero with arch and collage
     ├── offers.blade.php Product offers
     └── layouts/
         └── main.blade.php

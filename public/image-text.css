@@ -39,14 +39,16 @@
     z-index: -1;
     width: 45%;
     aspect-ratio: 1;
-    border-radius: 50% 0;
+    border-radius: var(--pico-border-radius);
+    border-start-start-radius: 50%;
+    border-end-end-radius: 50%;
     background: var(--pico-secondary);
 }
 
 .image-text img {
     width: 100%;
     aspect-ratio: 4 / 5;
-    border-radius: 999px 999px var(--pico-border-radius) var(--pico-border-radius) / 50% 50% var(--pico-border-radius) var(--pico-border-radius);
+    border-radius: 50% 50% var(--pico-border-radius) var(--pico-border-radius) / 40% 40% var(--pico-border-radius) var(--pico-border-radius);
     object-fit: cover;
 }
 
@@ -106,6 +108,9 @@
 .image-text .end picture::before,
 .image-text .grid-end picture::before {
     inset-inline: auto -1.5rem;
+    border-radius: var(--pico-border-radius);
+    border-start-end-radius: 50%;
+    border-end-start-radius: 50%;
 }
 
 .image-text .end .cms-text,

@@ -2,15 +2,6 @@
 <link href="{{ cmstheme($page, 'hero.css') }}" rel="stylesheet">
 @endPushOnce
 
-@if(count($heroFiles = (array) ($data->files ?? [])) > 1)
-    @pushOnce('head', 'cms-slideshow-head')
-    <link href="{{ cmstheme($page, 'slideshow.css') }}" rel="stylesheet">
-    @endPushOnce
-    @pushOnce('foot', 'cms-slideshow')
-    <script defer src="{{ cmstheme($page, 'slideshow.js') }}"></script>
-    @endPushOnce
-@endif
-
 @if($bg = cms($files, $data->background?->id ?? null))
     <x-cms::image :page="$page" :file="$bg" main :class="array_filter(['background', $data->{'background-animation'} ?? null])" sizes="100vw" />
 @endif
@@ -31,48 +22,21 @@
     <x-cms::buttons :buttons="$data->buttons ?? []" />
 </div>
 
-@if($heroFiles)
-    @if(count($heroFiles) > 1)
-        <div class="second multiple swiffy-slider slider-item-nogap slider-item-ratio slider-nav-animation slider-nav-autoplay slider-nav-autopause slider-nav-round slider-nav-dark"
-            data-slider-nav-autoplay-interval="4000">
-            <div class="slider-container">
-                @foreach($heroFiles as $idx => $item)
-                    @if($file = cms($files, data_get($item, 'id')))
-                        <div class="hero-slide">
-                            @if(str_starts_with(cms($file, 'mime') ?? '', 'video/'))
-                                <x-cms::video :page="$page" :file="$file" autoplay />
-                            @else
-                                <x-cms::image
-                                    :page="$page"
-                                    :file="$file"
-                                    :main="$idx === 0"
-                                    sizes="(max-width: 767px) 100vw, 55vw"
-                                />
-                            @endif
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-
-            <button type="button" class="slider-nav slider-nav-prev" aria-label="{{ __('Go to previous') }}"></button>
-            <button type="button" class="slider-nav slider-nav-next" aria-label="{{ __('Go to next') }}"></button>
-        </div>
-    @else
-        <div class="second">
-            @foreach($heroFiles as $idx => $item)
-                @if($file = cms($files, data_get($item, 'id')))
-                    @if(str_starts_with(cms($file, 'mime') ?? '', 'video/'))
-                        <x-cms::video :page="$page" :file="$file" autoplay />
-                    @else
-                        <x-cms::image
-                            :page="$page"
-                            :file="$file"
-                            :main="$idx === 0"
-                            sizes="(max-width: 767px) 100vw, 55vw"
-                        />
-                    @endif
+@if($heroFiles = array_slice( (array) ($data->files ?? []), 0, 3 ))
+    <div @class(['second', 'collage' => count($heroFiles) > 1])>
+        @foreach($heroFiles as $idx => $item)
+            @if($file = cms($files, data_get($item, 'id')))
+                @if(str_starts_with(cms($file, 'mime') ?? '', 'video/'))
+                    <x-cms::video :page="$page" :file="$file" autoplay />
+                @else
+                    <x-cms::image
+                        :page="$page"
+                        :file="$file"
+                        :main="$idx === 0"
+                        :sizes="$idx === 0 ? '(max-width: 767px) 100vw, 45vw' : '(max-width: 767px) 40vw, 20vw'"
+                    />
                 @endif
-            @endforeach
-        </div>
-    @endif
+            @endif
+        @endforeach
+    </div>
 @endif

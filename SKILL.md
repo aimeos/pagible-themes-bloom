@@ -33,7 +33,7 @@ Bloom looks like the window of a well kept neighbourhood flower shop: fresh bouq
 ## Components
 
 - Header: forest announcement bar, peony logo, phone link, menu pills and a rose "Order flowers" pill from the `order` config.
-- Hero: text left, image right bleeding to the screen edge with an organic top curve; arched image above the text on mobile.
+- Hero: full height split with text left and an arched photo right that stands on the bottom edge of the hero, backed by a blush offset arch; two or three images become a collage with a round inset over the lower left and a petal inset at the top right instead of a slideshow; arched image above the text on mobile.
 - Offers: `bloom::offers` tiles with 4:5 photos, a round rotated stamp badge, rose offer price with struck regular price, unit and end date; the `feature` layout makes the first product a 2×2 tile.
 - Cards: shadow cards with tall photos. Image-text: arched photo with a blush petal. Pricing: soft cards, highlight in forest with a blush badge. Testimonials: white rounded cards with a rose serif quote mark.
 - Footer: address, opening hours and notice from the florist config; on phones a sticky call and order bar.

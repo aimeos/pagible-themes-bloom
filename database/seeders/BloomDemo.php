@@ -262,7 +262,7 @@ class BloomDemo extends AbstractDemo
             ]],
             ['id' => 'map', 'type' => 'map', 'group' => 'main', 'data' => [
                 'title' => 'Find our shop',
-                'text' => "**Fern & Peony**\nBahrenfelder Straße 142 · 22765 Hamburg-Ottensen\nTwo minutes from Altona station, bicycle racks in front of the shop.\n\n**Call**\n+49 40 555 38 20",
+                'text' => "**Fern & Peony**\nBahrenfelder Straße 142 · 22765 Hamburg-Ottensen\nTwo minutes from Altona station, bicycle racks in front of the shop.\n\n**Call**\n[+49 40 555 38 20](tel:+49405553820)",
                 'location' => [
                     'latitude' => 53.555390,
                     'longitude' => 9.925860,
@@ -411,7 +411,7 @@ class BloomDemo extends AbstractDemo
         return $this->element ??= $this->saveElement( 'cards', 'Fern & Peony footer', ['title' => 'Say it with flowers', 'cards' => [
             ['title' => 'Fern & Peony', 'text' => 'Hand-tied bouquets, plants and wedding flowers from our shop in Hamburg-Ottensen since 2016.'],
             ['title' => 'Shop', 'text' => "- [Seasonal bouquets](/shop#offers)\n- [Plants & gifts](/shop#plants)\n- [Delivery in Hamburg](/shop)"],
-            ['title' => 'Weddings', 'text' => "- [Flower packages](/weddings#packages)\n- [Request a consultation](/weddings#inquiry)\n- +49 40 555 38 20"],
+            ['title' => 'Weddings', 'text' => "- [Flower packages](/weddings#packages)\n- [Request a consultation](/weddings#inquiry)\n- [+49 40 555 38 20](tel:+49405553820)"],
             ['title' => 'Shop & workshop', 'text' => "Bahrenfelder Straße 142\n22765 Hamburg · Ottensen\n\nhello@fern-peony.example"],
         ]] );
     }
@@ -480,7 +480,11 @@ class BloomDemo extends AbstractDemo
                     ['label' => 'Order flowers', 'url' => '/shop'],
                     ['label' => 'Wedding flowers', 'url' => '/weddings'],
                 ],
-                'files' => [['id' => $this->img( 'garden' ), 'type' => 'file']],
+                'files' => [
+                    ['id' => $this->img( 'garden' ), 'type' => 'file'],
+                    ['id' => $this->img( 'peonies' ), 'type' => 'file'],
+                    ['id' => $this->img( 'tulip' ), 'type' => 'file'],
+                ],
             ]],
             ['id' => Utils::uid(), 'type' => 'bloom::offers', 'group' => 'main', 'data' => [
                 'subtitle' => 'Offers of the week',
