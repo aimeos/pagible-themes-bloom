@@ -115,6 +115,10 @@ class BloomDemo extends AbstractDemo
             'en' => 'Hands repotting a young plant in fresh soil',
             'de' => 'Hände topfen eine junge Pflanze in frische Erde um',
         ]],
+        'storefront' => ['photo-1796407410437-8cfac0164493', 'Flower shop storefront', [
+            'en' => 'Flower shop under a green awning with rows of colourful bouquets in buckets on the sidewalk',
+            'de' => 'Blumenladen unter einer grünen Markise mit Reihen bunter Sträuße in Eimern auf dem Gehweg',
+        ]],
         'succulent' => ['photo-1485955900006-10f4d324d411', 'Succulents', [
             'en' => 'Succulents and cacti in small terracotta pots',
             'de' => 'Sukkulenten und Kakteen in kleinen Terrakottatöpfen',
@@ -480,7 +484,7 @@ class BloomDemo extends AbstractDemo
                     ['label' => 'Order flowers', 'url' => '/shop'],
                     ['label' => 'Wedding flowers', 'url' => '/weddings'],
                 ],
-                'background' => ['id' => $this->img( 'garden' ), 'type' => 'file'],
+                'background' => ['id' => $this->img( 'storefront' ), 'type' => 'file'],
                 'background-animation' => 'zoom',
             ]],
             ['id' => Utils::uid(), 'type' => 'bloom::offers', 'group' => 'main', 'data' => [
