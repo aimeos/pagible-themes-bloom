@@ -173,7 +173,7 @@
     border-radius: 0 50%;
 }
 
-/* Background photo across the full width and height of the hero with the text on a cream petal card */
+/* Background photo across the full width and height of the hero with the text on a cream petal card at the end side */
 
 .cms-content > .hero {
     isolation: isolate;
@@ -215,7 +215,7 @@
 
 .hero > .container:has(> .background) .first {
     max-width: 36rem;
-    margin-inline: 0;
+    margin-inline: auto 0;
     padding: clamp(2rem, 4vw, 3.5rem);
     border-radius: calc(var(--pico-border-radius) * 1.5);
     border-start-start-radius: 6rem;
