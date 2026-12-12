@@ -480,11 +480,8 @@ class BloomDemo extends AbstractDemo
                     ['label' => 'Order flowers', 'url' => '/shop'],
                     ['label' => 'Wedding flowers', 'url' => '/weddings'],
                 ],
-                'files' => [
-                    ['id' => $this->img( 'garden' ), 'type' => 'file'],
-                    ['id' => $this->img( 'peonies' ), 'type' => 'file'],
-                    ['id' => $this->img( 'tulip' ), 'type' => 'file'],
-                ],
+                'background' => ['id' => $this->img( 'garden' ), 'type' => 'file'],
+                'background-animation' => 'zoom',
             ]],
             ['id' => Utils::uid(), 'type' => 'bloom::offers', 'group' => 'main', 'data' => [
                 'subtitle' => 'Offers of the week',

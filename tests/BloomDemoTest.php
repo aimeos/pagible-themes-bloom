@@ -47,7 +47,7 @@ class BloomDemoTest extends ThemeTestAbstract
         $response->assertSee( 'href="tel:+49405553820"', false );
         $response->assertSee( 'class="topbar"', false );
         $response->assertSee( 'class="action-bar"', false );
-        $response->assertSee( 'class="second collage"', false );
+        $response->assertSee( 'class="background zoom"', false );
         $response->assertSee( '<li><a href="tel:+49405553820">+49 40 555 38 20</a></li>', false );
         $response->assertSee( 'class="offer-list layout-feature"', false );
         $response->assertSee( 'Order flowers' );

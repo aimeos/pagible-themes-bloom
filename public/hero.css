@@ -1,5 +1,5 @@
 /**
- * Bloom Theme - Full height split hero with an arched photo and an optional collage
+ * Bloom Theme - Full height split hero with an arched photo, an optional collage and a full width background photo
  * @license MIT, https://opensource.org/license/MIT
  */
 
@@ -173,22 +173,91 @@
     border-radius: 0 50%;
 }
 
-.hero > .container > picture.background {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+/* Background photo across the full width and height of the hero with the text on a cream petal card */
+
+.cms-content > .hero {
+    isolation: isolate;
 }
 
-.hero > .container > picture.background img {
+.hero > .container:has(> .background) {
+    position: static;
+    min-height: min(46rem, calc(100svh - 7rem));
+    padding-block: clamp(3rem, 7vw, 6rem);
+    text-align: start;
+}
+
+.hero > .container > .background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    margin: 0;
+    background: var(--pico-muted-background-color);
+}
+
+.hero > .container > .background img {
+    display: block;
     width: 100%;
     height: 100%;
     border-radius: 0;
     object-fit: cover;
-    opacity: 0.12;
+}
+
+@keyframes hero-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero > .container > .background.zoom img {
+        animation: hero-zoom 10s ease-in-out infinite alternate;
+    }
+}
+
+.hero > .container:has(> .background) .first {
+    max-width: 36rem;
+    margin-inline: 0;
+    padding: clamp(2rem, 4vw, 3.5rem);
+    border-radius: calc(var(--pico-border-radius) * 1.5);
+    border-start-start-radius: 6rem;
+    border-end-end-radius: 6rem;
+    background: var(--pico-background-color);
+    box-shadow: 0 1.5rem 4rem #1F3B2D33;
+}
+
+.hero > .container:has(> .background) .title {
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+}
+
+.hero > .container:has(> .background) .cms-text {
+    margin-inline: 0;
+}
+
+.hero > .container:has(> .background) .actions {
+    justify-content: flex-start;
 }
 
 @media (max-width: 767px) {
+    .hero > .container:has(> .background) {
+        min-height: 0;
+        padding: 12rem 1rem 2.5rem;
+        text-align: center;
+    }
+
+    .hero > .container:has(> .background) .first {
+        margin-inline: auto;
+        padding: 2rem 1.5rem;
+        border-start-start-radius: 4rem;
+        border-end-end-radius: 4rem;
+    }
+
+    .hero > .container:has(> .background) .cms-text {
+        margin-inline: auto;
+    }
+
+    .hero > .container:has(> .background) .actions {
+        justify-content: center;
+    }
+
     .hero > .container:has(.second) {
         grid-template-columns: minmax(0, 1fr);
         min-height: 0;
